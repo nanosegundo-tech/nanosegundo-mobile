@@ -1,0 +1,17 @@
+{
+  "appId": "tech.nanosegundo.app",
+  "appName": "Nanosegundo",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https",
+    "allowNavigation": [
+      "app.nanosegundo.tech",
+      "*.nanosegundo.tech"
+    ]
+  },
+  "android": {
+    "backgroundColor": "#f6f7f9",
+    "allowMixedContent": false
+  }
+}

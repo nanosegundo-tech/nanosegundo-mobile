@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Nanosegundo</title>
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body>
+  <!-- Tela de Carregamento / Sincronização Inicial -->
+  <div id="boot-screen" class="screen active">
+    <img src="logo.png" alt="Nanosegundo™ Logo" class="app-logo" />
+    <h2>NANOSEGUNDO</h2>
+    <p id="status-text">Synchronizing with secure servers...</p>
+    <div class="progress-bar">
+      <div class="progress-fill"></div>
+    </div>
+  </div>
+
+  <!-- Tela Offline (Para motoristas/auditores sem sinal na estrada) -->
+  <div id="offline-screen" class="screen">
+    <div class="offline-icon">!</div>
+    <h3>Connection Interrupted</h3>
+    <p>Unable to reach Nanosegundo servers. Check your mobile data or Wi-Fi connection.</p>
+    <button id="retry-btn" class="primary-btn">Reconnect Now</button>
+  </div>
+
+  <!-- Modal de Atualização Opcional/Obrigatória -->
+  <div id="update-modal" class="modal">
+    <div class="modal-card">
+      <span class="badge">System Update</span>
+      <h3 id="update-title">New Version Available</h3>
+      <p id="update-desc">A newer build of Nanosegundo is ready for installation.</p>
+      <div class="modal-actions">
+        <button id="later-btn" class="secondary-btn">Later</button>
+        <img src="logo.png" alt="Nanosegundo Logo" class="app-logo"/>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="config.js"></script>
+</body>
+</html>

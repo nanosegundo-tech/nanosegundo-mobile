@@ -22,10 +22,19 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Install dependencies & Generate Android APK
+      - name: Prepare App Icon
+        run: |
+          mkdir -p assets
+          cp www/logo.png assets/icon-only.png
+          cp www/logo.png assets/icon-foreground.png
+          cp www/logo.png assets/splash.png
+
+      - name: Install dependencies, Apply Icon & Build APK
         run: |
           npm install
+          npm install -D @capacitor/assets
           npx cap add android
+          npx capacitor-assets generate --android
           npm run build:apk
 
       - name: Upload APK

@@ -27,15 +27,17 @@ jobs:
           npm install
           npx cap add android
 
-      - name: Apply Nanosegundo Logo Directly
+      - name: Apply Adaptive Rounded Nanosegundo Icon
         run: |
-          rm -rf android/app/src/main/res/mipmap-anydpi-v26
           for dir in android/app/src/main/res/mipmap-*; do
-            rm -f "$dir"/*.webp
-            cp www/logo.png "$dir/ic_launcher.png"
-            cp www/logo.png "$dir/ic_launcher_round.png"
-            cp www/logo.png "$dir/ic_launcher_foreground.png"
+            if [ -d "$dir" ] && [ "$dir" != "android/app/src/main/res/mipmap-anydpi-v26" ]; then
+              rm -f "$dir"/*.webp
+              cp www/logo.png "$dir/ic_launcher.png"
+              cp www/logo.png "$dir/ic_launcher_round.png"
+              cp www/logo.png "$dir/ic_launcher_foreground.png"
+            fi
           done
+          sed -i 's/#[0-9a-fA-F]\{6\}/#F8FAFC/g' android/app/src/main/res/values/ic_launcher_background.xml 2>/dev/null || true
 
       - name: Build APK
         run: npm run build:apk

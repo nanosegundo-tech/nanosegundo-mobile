@@ -22,16 +22,15 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Prepare 1024x1024 App Icon
-        run: |
-          mkdir -p assets
-          python3 -c "import PIL" 2>/dev/null || pip install Pillow
-          python3 -c "from PIL import Image; img = Image.open('www/logo.png').convert('RGBA').resize((1024, 1024)); img.save('assets/icon-only.png'); img.save('assets/icon-foreground.png'); img.save('assets/splash.png')"
-
-      - name: Install dependencies, Apply Icon & Build APK
+      - name: Install dependencies & Prepare 1024x1024 App Icon (Node.js)
         run: |
           npm install
-          npm install -D @capacitor/assets
+          npm install -D @capacitor/assets sharp
+          mkdir -p assets
+          node -e "const sharp = require('sharp'); Promise.all(['icon-only.png', 'icon-foreground.png', 'splash.png'].map(f => sharp('www/logo.png').resize(1024, 1024).toFile('assets/' + f)))"
+
+      - name: Apply Icon & Build APK
+        run: |
           npx cap add android
           npx capacitor-assets generate --android
           npm run build:apk

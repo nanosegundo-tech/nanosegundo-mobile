@@ -44,3 +44,13 @@ jobs:
         with:
           name: nanosegundo-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
+          - name: Apply Nanosegundo Logo Directly
+   run: |
+     rm -rf android/app/src/main/res/mipmap-anydpi-v26
+     for dir in android/app/src/main/res/mipmap-*; do
+       rm -f "$dir"/*.webp
+       cp www/logo.png "$dir/ic_launcher.png"
+       cp www/logo.png "$dir/ic_launcher_round.png"
+       cp www/logo.png "$dir/ic_launcher_foreground.png"
+     done
+

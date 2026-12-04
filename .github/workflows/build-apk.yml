@@ -22,12 +22,11 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Prepare App Icon
+      - name: Prepare 1024x1024 App Icon
         run: |
           mkdir -p assets
-          cp www/logo.png assets/icon-only.png
-          cp www/logo.png assets/icon-foreground.png
-          cp www/logo.png assets/splash.png
+          python3 -c "import PIL" 2>/dev/null || pip install Pillow
+          python3 -c "from PIL import Image; img = Image.open('www/logo.png').convert('RGBA').resize((1024, 1024)); img.save('assets/icon-only.png'); img.save('assets/icon-foreground.png'); img.save('assets/splash.png')"
 
       - name: Install dependencies, Apply Icon & Build APK
         run: |
